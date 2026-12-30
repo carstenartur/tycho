@@ -148,6 +148,12 @@
 			</dependency>
 			<dependency>
 				<groupId>org.codehaus.plexus</groupId>
+				<artifactId>plexus-xml</artifactId>
+				<!-- plexus-utils 4 moved Xpp3Dom and the pull parser here. Maven 3 needs the 3.x line. -->
+				<version>3.1.2</version>
+			</dependency>
+			<dependency>
+				<groupId>org.codehaus.plexus</groupId>
 				<artifactId>plexus-archiver</artifactId>
 				<version>4.16.1</version>
 			</dependency>
@@ -262,7 +268,8 @@
 			<dependency>
 				<groupId>org.apache.maven.shared</groupId>
 				<artifactId>maven-verifier</artifactId>
-				<version>2.0.0</version>
+				<!-- The current harness imports org.apache.maven.it, which was removed in 2.0.0. -->
+				<version>1.8.0</version>
 			</dependency>
 			<dependency>
 				<groupId>biz.aQute.bnd</groupId>

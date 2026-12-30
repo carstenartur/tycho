@@ -7,6 +7,13 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 4
+    ignore:
+      # Migrate the integration harness off org.apache.maven.it before upgrading.
+      - dependency-name: "org.apache.maven.shared:maven-verifier"
+        update-types: [version-update:semver-major]
+      # Maven 3's extension realm requires the 3.x XML implementation.
+      - dependency-name: "org.codehaus.plexus:plexus-xml"
+        update-types: [version-update:semver-major]
     groups:
       eclipse-runtime:
         update-types: [minor, patch]

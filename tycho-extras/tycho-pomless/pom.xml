@@ -76,5 +76,14 @@
 			<artifactId>tycho-metadata-model</artifactId>
 			<version>${project.version}</version>
 		</dependency>
+		<dependency>
+			<groupId>org.codehaus.plexus</groupId>
+			<artifactId>plexus-xml</artifactId>
+		</dependency>
+		<dependency>
+			<!-- ReaderFactory and the XML reader must be visible in the same extension realm. -->
+			<groupId>org.codehaus.plexus</groupId>
+			<artifactId>plexus-utils</artifactId>
+		</dependency>
 	</dependencies>
 </project>
