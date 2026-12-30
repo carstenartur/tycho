@@ -60,6 +60,7 @@
 		<commonsCompressVersion>1.28.0</commonsCompressVersion>
 		<plexusVersion>2.2.0</plexusVersion>
 		<plexusUtilsVersion>4.3.0</plexusUtilsVersion>
+		<bouncycastle.version>1.87</bouncycastle.version>
 		<plexusCompilerVersion>2.20.0</plexusCompilerVersion>
 		<cipherVersion>3.0.0</cipherVersion>
 		<pluginToolsVersion>3.16.0</pluginToolsVersion>
@@ -313,17 +314,17 @@
 			<dependency>
 				<groupId>org.bouncycastle</groupId>
 				<artifactId>bcpg-jdk18on</artifactId>
-				<version>1.87</version>
+				<version>${bouncycastle.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>org.bouncycastle</groupId>
 				<artifactId>bcprov-jdk18on</artifactId>
-				<version>1.85.2</version>
+				<version>${bouncycastle.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>org.bouncycastle</groupId>
 				<artifactId>bcutil-jdk18on</artifactId>
-				<version>1.87</version>
+				<version>${bouncycastle.version}</version>
 			</dependency>
 		</dependencies>
 	</dependencyManagement>

@@ -1,20 +1,35 @@
 version: 2
 updates:
-- package-ecosystem: maven
-  directory: "/"
-  schedule:
-    interval: daily
-  open-pull-requests-limit: 10
-- package-ecosystem: github-actions
-  directory: "/"
-  schedule:
-    interval: daily
-- package-ecosystem: maven
-  directory: "/"
-  schedule:
-    interval: daily
-  open-pull-requests-limit: 10
-  target-branch: "tycho-4.0.x"
-  labels:
-    - "backport"
-    - "dependencies"
+  - package-ecosystem: maven
+    directory: /
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 4
+    groups:
+      eclipse-runtime:
+        update-types: [minor, patch]
+        patterns: ["org.eclipse.platform:*", "org.eclipse.pde:*", "org.eclipse.jdt:*"]
+      bouncycastle:
+        update-types: [minor, patch]
+        patterns: ["org.bouncycastle:*"]
+      plexus-compiler:
+        update-types: [minor, patch]
+        patterns: ["org.codehaus.plexus:plexus-compiler-*"]
+      maven-build-tools:
+        patterns: ["org.apache.maven.plugins:*", "org.codehaus.mojo:*", "org.jacoco:*"]
+        update-types: [minor, patch]
+      junit-family:
+        patterns: ["org.junit.*:*", "org.mockito:*", "org.assertj:*"]
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    cooldown:
+      default-days: 7
+    schedule:
+      interval: weekly
+    groups:
+      actions-maintenance:
+        patterns: ["*"]
+        update-types: [minor, patch]
