@@ -1,25 +1,28 @@
-# This workflow will check for Maven projects if the licenses of all (transitive) dependencies are vetted.
-
 name: License vetting status check
 
 on:
   push:
-    branches: 
-      - 'main'
-      - 'tycho-*'
+    branches: [main, 'tycho-*']
   pull_request:
-    branches: 
-     - 'main'
-     - 'tycho-*'
-  issue_comment:
-    types: [created]
+    branches: [main, 'tycho-*']
+
+permissions:
+  contents: read
 
 jobs:
-  call-license-check:
-    permissions:
-      pull-requests: write
-    uses: eclipse-dash/dash-licenses/.github/workflows/mavenLicenseCheck.yml@master
-    with:
-      projectId: technology.tycho
-    secrets:
-      gitlabAPIToken: ${{ secrets.TYCHO_GITLAB_API_TOKEN }}
+  check-licenses:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      # Keep dash.fail=true. A fork cannot request reviews on behalf of Eclipse.
+      - uses: eclipse-dash/dash-licenses/.github/actions/maven-license-check-action@c1e285d67462be242b1b1ecfb1ad51e70271d5d9
+        with:
+          project-id: technology.tycho
+          request-review: ''

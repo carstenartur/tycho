@@ -1,27 +1,44 @@
 name: Dependabot auto-merge
-on: 
-  pull_request:
-    branches: 
-     - 'main'
-     - 'tycho-*'
 
-permissions:
-  contents: write
-  pull-requests: write
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, labeled]
+
+permissions: {}
 
 jobs:
-  dependabot:
+  enable:
+    # Maintainers must opt in on this fork and label each eligible PR.
+    if: >-
+      github.repository == 'carstenartur/tycho' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.user.id == 49699333 &&
+      contains(github.event.pull_request.labels.*.name, 'automerge')
     runs-on: ubuntu-latest
-    if: github.actor == 'dependabot[bot]'
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
-      - name: Dependabot metadata
-        id: metadata
-        uses: dependabot/fetch-metadata@v2
-        with:
-          github-token: "${{ secrets.GITHUB_TOKEN }}"
-      - name: Enable auto-merge for Dependabot PRs
-        run: gh pr merge --auto --rebase "$PR_URL"
+      - name: Require branch checks and request native auto-merge only
         env:
-          PR_URL: ${{github.event.pull_request.html_url}}
-          GH_TOKEN: ${{secrets.GITHUB_TOKEN}}
-
+          GH_TOKEN: ${{ github.token }}
+          PR_ID: ${{ github.event.pull_request.node_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY" --jq .allow_auto_merge | grep -Fx true
+          gh api "repos/$GITHUB_REPOSITORY/branches/main" | jq -e '
+            .protected and
+            (.protection.required_status_checks as $checks |
+              $checks.enforcement_level != "off" and
+              ($checks.contexts | contains(["build (ubuntu-latest)", "build (windows-latest)",
+                "build (macos-15-intel)", "check-licenses", "Platform aggregator", "Platform bundles"])))'
+          # This mutation cannot perform an immediate, unconditional merge.
+          gh api graphql -F id="$PR_ID" -f query='
+            mutation($id: ID!) {
+              enablePullRequestAutoMerge(input: {pullRequestId: $id, mergeMethod: REBASE}) {
+                pullRequest { number }
+              }
+            }'
