@@ -1,12 +1,11 @@
-<server>
-  <id>central</id>
-  <configuration>
-    <httpConfiguration>
-      <all>
-        <connectionTimeout>120000</connectionTimeout>
-        <readTimeout>120000</readTimeout>
-      </all>
-    </httpConfiguration>
-  </configuration>
-</server>
-
+<settings xmlns="http://maven.apache.org/SETTINGS/1.2.0">
+  <servers>
+    <server>
+      <id>central</id>
+      <configuration>
+        <connectTimeout>120000</connectTimeout>
+        <requestTimeout>120000</requestTimeout>
+      </configuration>
+    </server>
+  </servers>
+</settings>

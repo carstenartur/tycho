@@ -16,8 +16,7 @@ jobs:
     strategy:
       fail-fast: false
     permissions:
-      contents: write
-      repository-projects: write
+      contents: read
     steps:
     - name: Inject slug/short variables
       uses: rlespinasse/github-slug-action@797d68864753cbceedc271349d402da4590e6302 # v4.5.0
@@ -25,7 +24,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
        path: 'tycho'
+    # Forks build and archive the site without accessing the upstream Pages repository.
     - name: Checkout page
+      if: github.repository == 'eclipse-tycho/tycho'
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
        path: 'page'
@@ -34,7 +35,9 @@ jobs:
     - name: Set up Java
       uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
       with:
-        java-version: 17
+        java-version: |
+          17
+          21
         distribution: 'temurin'
     - name: Cache local Maven repository
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -59,7 +62,9 @@ jobs:
         if-no-files-found: error
         path: |
           ${{ github.workspace }}/tycho/target/staging/**/*.*
-    - run: |
+    - name: Publish upstream site
+      if: github.repository == 'eclipse-tycho/tycho'
+      run: |
         cd ${{ github.workspace }}/page/doc/
         git config user.name "Tycho Bot"
         git config user.email tycho-bot@eclipse.org
